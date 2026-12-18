@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Step Access</string>
+    <string name="language">Language</string>
+    <string name="system_language">System</string>
+    <string name="english">English</string>
+    <string name="french">Français</string>
+    <string name="arabic">العربية</string>
+    <string name="generated_steps">Generated steps</string>
+    <string name="active_time">Active time: %1$d min %2$d sec</string>
+    <string name="status_running">Running</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="rate_title">Step rate</string>
+    <string name="custom_rate">Custom rate: %1$d steps/min</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="reset">Reset</string>
+    <string name="health_connect_notice">Generated steps are local to this session. Health Connect writing is not connected yet.</string>
+</resources>
