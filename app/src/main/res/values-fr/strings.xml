@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Step Access</string>
+    <string name="language">Langue</string>
+    <string name="system_language">Système</string>
+    <string name="english">English</string>
+    <string name="french">Français</string>
+    <string name="arabic">العربية</string>
+    <string name="generated_steps">Pas générés</string>
+    <string name="active_time">Temps actif : %1$d min %2$d s</string>
+    <string name="status_running">En cours</string>
+    <string name="status_stopped">Arrêté</string>
+    <string name="rate_title">Cadence</string>
+    <string name="custom_rate">Cadence personnalisée : %1$d pas/min</string>
+    <string name="start">Démarrer</string>
+    <string name="stop">Arrêter</string>
+    <string name="reset">Réinitialiser</string>
+    <string name="health_connect_notice">Les pas générés restent locaux à cette session. L’écriture dans Health Connect n’est pas encore connectée.</string>
+</resources>
