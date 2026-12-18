@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Step Access</string>
+    <string name="language">اللغة</string>
+    <string name="system_language">لغة النظام</string>
+    <string name="english">الإنجليزية</string>
+    <string name="french">الفرنسية</string>
+    <string name="arabic">العربية</string>
+    <string name="generated_steps">الخطوات المُولّدة</string>
+    <string name="active_time">الوقت النشط: %1$d د %2$d ث</string>
+    <string name="status_running">قيد التشغيل</string>
+    <string name="status_stopped">متوقف</string>
+    <string name="rate_title">معدل الخطوات</string>
+    <string name="custom_rate">المعدل المخصص: %1$d خطوة/دقيقة</string>
+    <string name="start">ابدأ</string>
+    <string name="stop">إيقاف</string>
+    <string name="reset">إعادة ضبط</string>
+    <string name="health_connect_notice">الخطوات المولّدة محلية لهذه الجلسة. لم يتم ربط الكتابة إلى Health Connect بعد.</string>
+</resources>
