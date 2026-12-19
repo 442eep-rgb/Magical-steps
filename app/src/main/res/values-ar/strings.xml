@@ -29,4 +29,6 @@
     <string name="notification_title">Step Access يتتبع الخطوات</string>
     <string name="notification_steps">%1$d خطوة مولّدة</string>
     <string name="notification_channel">تتبع الخطوات</string>
+    <string name="status_saving">جارٍ حفظ الخطوات</string>
+    <string name="notification_save_retry">تعذّر حفظ %1$d خطوة. ستتم إعادة المحاولة…</string>
 </resources>
