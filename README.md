@@ -6,7 +6,7 @@ The application does not inject events into Android's hardware step sensor. It w
 
 ## Current status
 
-Early development. The core generator and Android interface are in place. Health Connect integration and background recording are being implemented. No third-party pedometer compatibility has been verified.
+Early development. The core generator, Android interface, Health Connect writer, and foreground service are implemented in the current branch. CI build verification and physical-device testing are still pending. No third-party pedometer compatibility has been verified.
 
 ## Features
 
