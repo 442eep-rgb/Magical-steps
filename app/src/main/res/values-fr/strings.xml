@@ -14,5 +14,19 @@
     <string name="start">Démarrer</string>
     <string name="stop">Arrêter</string>
     <string name="reset">Réinitialiser</string>
-    <string name="health_connect_notice">Les pas générés restent locaux à cette session. L’écriture dans Health Connect n’est pas encore connectée.</string>
+    <string name="health_connect_title">Health Connect</string>
+    <string name="connect_health">Connecter Health Connect</string>
+    <string name="install_health_connect">Installer ou mettre à jour Health Connect</string>
+    <string name="health_available">Health Connect est disponible.</string>
+    <string name="health_unavailable">Health Connect n’est pas disponible sur cet appareil.</string>
+    <string name="health_update_required">Installez ou mettez à jour Health Connect pour continuer.</string>
+    <string name="write_permission_granted">Autorisation d’écriture des pas accordée.</string>
+    <string name="write_permission_missing">Autorisez Step Access à écrire les enregistrements de pas.</string>
+    <string name="activity_permission_missing">Autorisez la reconnaissance d’activité pour maintenir le service de suivi au premier plan. Cette autorisation ne sert pas à lire ou injecter des pas du capteur.</string>
+    <string name="notification_permission_missing">Les notifications sont désactivées. Android peut masquer la notification de suivi.</string>
+    <string name="generated_records_note">Les enregistrements sont marqués comme saisies manuelles générées par l’application. Ce ne sont pas des événements de capteur matériel et ils ne modifient pas le capteur de pas Android.</string>
+    <string name="health_permissions_rationale">Step Access écrit dans Health Connect les totaux de pas générés dans cette application. Les enregistrements sont marqués comme saisies manuelles. L’application ne lit pas vos données de santé et n’accède pas aux capteurs de pas.</string>
+    <string name="notification_title">Step Access suit les pas</string>
+    <string name="notification_steps">%1$d pas générés</string>
+    <string name="notification_channel">Suivi des pas</string>
 </resources>
