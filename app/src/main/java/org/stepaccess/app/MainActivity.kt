@@ -3,7 +3,9 @@ package org.stepaccess.app
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -88,7 +90,7 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
-            androidx.compose.material3.Box {
+            Box {
                 OutlinedButton(onClick = { languageMenuExpanded = true }) {
                     Text(stringResource(R.string.language))
                 }
