@@ -1,7 +1,10 @@
 package org.stepaccess.app
 
 import android.Manifest
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -32,6 +35,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -49,8 +53,8 @@ import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.PermissionController
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.StepsRecord
-import kotlinx.coroutines.delay
 import org.stepaccess.core.StepGenerator
+import org.stepaccess.core.StepSnapshot
 
 private val stepWritePermission =
     HealthPermission.getWritePermission(StepsRecord::class)
@@ -78,8 +82,17 @@ class MainActivity : AppCompatActivity() {
 @Composable
 private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
     val context = LocalContext.current
-    val generator = remember { StepGenerator() }
-    var snapshot by remember { mutableStateOf(generator.snapshot()) }
+    var snapshot by remember {
+        mutableStateOf(
+            StepSnapshot(
+                steps = 0L,
+                activeDurationMillis = 0L,
+                ratePerMinute = StepGenerator.DEFAULT_RATE,
+                isRunning = false
+            )
+        )
+    }
+    var serviceActive by remember { mutableStateOf(false) }
     var selectedRate by remember { mutableIntStateOf(StepGenerator.DEFAULT_RATE) }
     var languageMenuExpanded by remember { mutableStateOf(false) }
     var sdkStatus by remember { mutableIntStateOf(HealthConnectClient.SDK_UNAVAILABLE) }
@@ -96,6 +109,48 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
                 context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
                 PackageManager.PERMISSION_GRANTED
         )
+    }
+
+    DisposableEffect(context) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                if (intent?.action != StepTrackingService.ACTION_STATE) return
+                snapshot = StepSnapshot(
+                    steps = intent.getLongExtra(StepTrackingService.EXTRA_STEPS, 0L),
+                    activeDurationMillis = intent.getLongExtra(StepTrackingService.EXTRA_DURATION, 0L),
+                    ratePerMinute = intent.getIntExtra(
+                        StepTrackingService.EXTRA_RATE,
+                        StepGenerator.DEFAULT_RATE
+                    ),
+                    isRunning = intent.getBooleanExtra(StepTrackingService.EXTRA_RUNNING, false)
+                )
+                serviceActive = intent.getBooleanExtra(
+                    StepTrackingService.EXTRA_SERVICE_ACTIVE,
+                    false
+                )
+                selectedRate = snapshot.ratePerMinute
+            }
+        }
+        val filter = IntentFilter(StepTrackingService.ACTION_STATE)
+        if (Build.VERSION.SDK_INT >= 33) {
+            context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            context.registerReceiver(receiver, filter)
+        }
+        onDispose { context.unregisterReceiver(receiver) }
+    }
+
+    LaunchedEffect(Unit) {
+        context.startService(
+            Intent(context, StepTrackingService::class.java).apply {
+                action = StepTrackingService.ACTION_QUERY
+            }
+        )
+        sdkStatus = HealthConnectClient.getSdkStatus(context)
+        if (sdkStatus == HealthConnectClient.SDK_AVAILABLE) {
+            writePermissionGranted = stepWritePermission in
+                HealthConnectClient.getOrCreate(context).permissionController.getGrantedPermissions()
+        }
     }
 
     val runtimePermissionLauncher = rememberLauncherForActivityResult(
@@ -139,23 +194,8 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
         }
     }
 
-    LaunchedEffect(Unit) {
-        sdkStatus = HealthConnectClient.getSdkStatus(context)
-        if (sdkStatus == HealthConnectClient.SDK_AVAILABLE) {
-            writePermissionGranted = stepWritePermission in
-                HealthConnectClient.getOrCreate(context).permissionController.getGrantedPermissions()
-        }
-    }
-
-    LaunchedEffect(snapshot.isRunning) {
-        while (snapshot.isRunning) {
-            delay(250)
-            snapshot = generator.snapshot()
-        }
-    }
-
     val canStart = sdkStatus == HealthConnectClient.SDK_AVAILABLE &&
-        writePermissionGranted && activityPermissionGranted
+        writePermissionGranted && activityPermissionGranted && !serviceActive
 
     Column(
         modifier = Modifier
@@ -215,8 +255,11 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
                     style = MaterialTheme.typography.bodyLarge
                 )
                 Text(
-                    if (snapshot.isRunning) stringResource(R.string.status_running)
-                    else stringResource(R.string.status_stopped),
+                    when {
+                        snapshot.isRunning -> stringResource(R.string.status_running)
+                        serviceActive -> stringResource(R.string.status_saving)
+                        else -> stringResource(R.string.status_stopped)
+                    },
                     color = MaterialTheme.colorScheme.primary
                 )
             }
@@ -228,19 +271,13 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
                 listOf(60, 90, 110).forEach { rate ->
                     if (selectedRate == rate) {
                         Button(
-                            enabled = !snapshot.isRunning,
-                            onClick = {
-                                selectedRate = rate
-                                snapshot = generator.setRate(rate)
-                            }
+                            enabled = !serviceActive,
+                            onClick = { selectedRate = rate }
                         ) { Text(rate.toString()) }
                     } else {
                         OutlinedButton(
-                            enabled = !snapshot.isRunning,
-                            onClick = {
-                                selectedRate = rate
-                                snapshot = generator.setRate(rate)
-                            }
+                            enabled = !serviceActive,
+                            onClick = { selectedRate = rate }
                         ) { Text(rate.toString()) }
                     }
                 }
@@ -248,12 +285,9 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
             Text(stringResource(R.string.custom_rate, selectedRate))
             Slider(
                 value = selectedRate.toFloat(),
-                onValueChange = {
-                    selectedRate = it.toInt()
-                    snapshot = generator.setRate(selectedRate)
-                },
+                onValueChange = { selectedRate = it.toInt() },
                 valueRange = StepGenerator.MIN_RATE.toFloat()..StepGenerator.MAX_RATE.toFloat(),
-                enabled = !snapshot.isRunning
+                enabled = !serviceActive
             )
         }
 
@@ -270,7 +304,7 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
             )
             if (!writePermissionGranted || !activityPermissionGranted) {
                 Button(
-                    enabled = !snapshot.isRunning,
+                    enabled = !serviceActive,
                     onClick = {
                         if (sdkStatus == HealthConnectClient.SDK_AVAILABLE) {
                             healthPermissionLauncher.launch(setOf(stepWritePermission))
@@ -314,15 +348,15 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
         ) {
             Button(
                 modifier = Modifier.weight(1f).height(56.dp),
-                enabled = canStart || snapshot.isRunning,
+                enabled = snapshot.isRunning || canStart,
                 onClick = {
                     if (snapshot.isRunning) {
-                        snapshot = generator.stop()
                         context.startService(
                             Intent(context, StepTrackingService::class.java).apply {
                                 action = StepTrackingService.ACTION_STOP
                             }
                         )
+                        snapshot = snapshot.copy(isRunning = false)
                     } else {
                         val serviceIntent = Intent(context, StepTrackingService::class.java).apply {
                             action = StepTrackingService.ACTION_START
@@ -330,9 +364,13 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
                         }
                         runCatching {
                             context.startForegroundService(serviceIntent)
-                            snapshot = generator.start()
-                        }.onFailure {
-                            snapshot = generator.stop()
+                            snapshot = StepSnapshot(
+                                steps = 0L,
+                                activeDurationMillis = 0L,
+                                ratePerMinute = selectedRate,
+                                isRunning = true
+                            )
+                            serviceActive = true
                         }
                     }
                 }
@@ -341,8 +379,15 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
             }
             OutlinedButton(
                 modifier = Modifier.weight(1f).height(56.dp),
-                enabled = !snapshot.isRunning,
-                onClick = { snapshot = generator.reset() }
+                enabled = !serviceActive,
+                onClick = {
+                    snapshot = StepSnapshot(
+                        steps = 0L,
+                        activeDurationMillis = 0L,
+                        ratePerMinute = selectedRate,
+                        isRunning = false
+                    )
+                }
             ) {
                 Text(stringResource(R.string.reset))
             }
