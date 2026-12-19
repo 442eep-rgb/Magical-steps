@@ -306,6 +306,7 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
                 Button(
                     enabled = !serviceActive,
                     onClick = {
+                        sdkStatus = HealthConnectClient.getSdkStatus(context)
                         if (sdkStatus == HealthConnectClient.SDK_AVAILABLE) {
                             healthPermissionLauncher.launch(setOf(stepWritePermission))
                         } else {
