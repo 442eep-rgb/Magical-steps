@@ -31,4 +31,5 @@
     <string name="notification_channel">Suivi des pas</string>
     <string name="status_saving">Enregistrement des pas</string>
     <string name="notification_save_retry">Impossible d’enregistrer %1$d pas. Nouvelle tentative…</string>
+    <string name="service_start_failed">Android n’a pas pu démarrer le service de suivi. Vérifiez les autorisations requises et réessayez.</string>
 </resources>
