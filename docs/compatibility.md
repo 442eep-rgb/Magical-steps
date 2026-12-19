@@ -6,4 +6,4 @@ No third-party application compatibility is claimed until a volunteer has tested
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 
-The app itself targets Android API 37 and has a minimum SDK of 29. CI build success does not establish runtime compatibility on a physical device.
+The app itself targets Android API 36 and has a minimum SDK of 29. CI build success does not establish runtime compatibility on a physical device.
