@@ -381,6 +381,8 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
                                 isRunning = true
                             )
                             serviceActive = true
+                        }.onFailure {
+                            serviceStartFailed = true
                         }
                     }
                 }
