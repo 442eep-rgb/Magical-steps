@@ -29,4 +29,6 @@
     <string name="notification_title">Step Access suit les pas</string>
     <string name="notification_steps">%1$d pas générés</string>
     <string name="notification_channel">Suivi des pas</string>
+    <string name="status_saving">Enregistrement des pas</string>
+    <string name="notification_save_retry">Impossible d’enregistrer %1$d pas. Nouvelle tentative…</string>
 </resources>
