@@ -6,7 +6,7 @@ The application does not inject events into Android's hardware step sensor. It w
 
 ## Current status
 
-Early development. The core generator, Android interface, Health Connect writer, and foreground service are implemented in the current branch. CI build verification and physical-device testing are still pending. No third-party pedometer compatibility has been verified.
+Early development. The core generator, Android interface, Health Connect writer, and foreground service are implemented. CI run [#80](https://github.com/442eep-rgb/Magical-steps/actions/runs/50416369530) passed the unit tests and debug APK build. Physical-device behavior and third-party pedometer compatibility remain unverified.
 
 ## Features
 
