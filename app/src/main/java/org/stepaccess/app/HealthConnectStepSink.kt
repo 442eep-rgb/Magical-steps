@@ -3,6 +3,7 @@ package org.stepaccess.app
 import android.content.Context
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.records.StepsRecord
+import kotlinx.coroutines.CancellationException
 import androidx.health.connect.client.records.metadata.Metadata
 import org.stepaccess.core.StepBatch
 import org.stepaccess.core.StepSink
@@ -30,6 +31,8 @@ class HealthConnectStepSink(context: Context) : StepSink {
                 )
             )
             StepWriteResult.Success
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (error: Exception) {
             StepWriteResult.Failure(error.message ?: error.javaClass.simpleName)
         }
