@@ -24,7 +24,7 @@
     <string name="write_permission_missing">Allow Step Access to write step records.</string>
     <string name="activity_permission_missing">Allow Activity Recognition to keep the foreground tracking service running. This permission is not used to read or inject sensor steps.</string>
     <string name="notification_permission_missing">Notifications are disabled. Android may hide the tracking notification from the notification drawer.</string>
-    <string name="generated_records_note">Records are explicitly marked as app-generated manual entries. They are not hardware sensor events and do not change Android\\'s step sensor.</string>
+    <string name="generated_records_note">Records are explicitly marked as app-generated manual entries. They are not hardware sensor events and do not change Android\'s step sensor.</string>
     <string name="health_permissions_rationale">Step Access writes the step totals you generate in this app to Health Connect. Records are marked as manual entries. The app does not read your health data or access hardware step sensors.</string>
     <string name="notification_title">Step Access is tracking</string>
     <string name="notification_steps">%1$d generated steps</string>
