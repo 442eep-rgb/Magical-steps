@@ -23,7 +23,7 @@ Les applications tierces peuvent ignorer ces enregistrements si elles lisent dir
 
 ## Compilation
 
-Prérequis : JDK 17, Android SDK 37 (compilation) ; cible API 36 et Gradle 9.6.0.
+Prérequis : JDK 17, Android SDK 37.1 (compilation) ; cible API 36 et Gradle 9.6.0.
 
 ```sh
 gradle test assembleDebug
