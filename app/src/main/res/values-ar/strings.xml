@@ -14,5 +14,19 @@
     <string name="start">ابدأ</string>
     <string name="stop">إيقاف</string>
     <string name="reset">إعادة ضبط</string>
-    <string name="health_connect_notice">الخطوات المولّدة محلية لهذه الجلسة. لم يتم ربط الكتابة إلى Health Connect بعد.</string>
+    <string name="health_connect_title">Health Connect</string>
+    <string name="connect_health">ربط Health Connect</string>
+    <string name="install_health_connect">تثبيت أو تحديث Health Connect</string>
+    <string name="health_available">Health Connect متاح.</string>
+    <string name="health_unavailable">Health Connect غير متاح على هذا الجهاز.</string>
+    <string name="health_update_required">ثبّت أو حدّث Health Connect للمتابعة.</string>
+    <string name="write_permission_granted">تم منح إذن كتابة الخطوات.</string>
+    <string name="write_permission_missing">اسمح لـ Step Access بكتابة سجلات الخطوات.</string>
+    <string name="activity_permission_missing">اسمح بإذن التعرّف على النشاط لإبقاء خدمة التتبع الأمامية قيد التشغيل. لا يُستخدم هذا الإذن لقراءة خطوات الحساس أو حقنها.</string>
+    <string name="notification_permission_missing">الإشعارات معطلة. قد يخفي Android إشعار التتبع من لوحة الإشعارات.</string>
+    <string name="generated_records_note">تُسجّل البيانات كإدخالات يدوية مولّدة من التطبيق. ليست أحداثًا من حساس الهاتف ولا تغيّر حساس الخطوات في Android.</string>
+    <string name="health_permissions_rationale">يكتب Step Access مجموع الخطوات الذي تولّده داخل التطبيق إلى Health Connect. تُعلّم السجلات كإدخالات يدوية. لا يقرأ التطبيق بياناتك الصحية ولا يصل إلى حساس الخطوات.</string>
+    <string name="notification_title">Step Access يتتبع الخطوات</string>
+    <string name="notification_steps">%1$d خطوة مولّدة</string>
+    <string name="notification_channel">تتبع الخطوات</string>
 </resources>
