@@ -5,7 +5,11 @@ plugins {
 
 android {
     namespace = "org.stepaccess.app"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "org.stepaccess.app"
