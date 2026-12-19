@@ -23,7 +23,7 @@
 
 ## البناء
 
-المتطلبات: JDK 17 وAndroid SDK 37 وGradle 9.6.0.
+المتطلبات: JDK 17 وAndroid SDK 36 وGradle 9.6.0.
 
 ```sh
 gradle test assembleDebug
