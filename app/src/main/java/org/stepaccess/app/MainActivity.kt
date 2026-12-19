@@ -93,6 +93,7 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
         )
     }
     var serviceActive by remember { mutableStateOf(false) }
+    var serviceStartFailed by remember { mutableStateOf(false) }
     var selectedRate by remember { mutableIntStateOf(StepGenerator.DEFAULT_RATE) }
     var languageMenuExpanded by remember { mutableStateOf(false) }
     var sdkStatus by remember { mutableIntStateOf(HealthConnectClient.SDK_UNAVAILABLE) }
@@ -126,6 +127,10 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
                 )
                 serviceActive = intent.getBooleanExtra(
                     StepTrackingService.EXTRA_SERVICE_ACTIVE,
+                    false
+                )
+                serviceStartFailed = intent.getBooleanExtra(
+                    StepTrackingService.EXTRA_START_FAILED,
                     false
                 )
                 selectedRate = snapshot.ratePerMinute
@@ -336,6 +341,9 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
             if (!notificationPermissionGranted) {
                 Text(stringResource(R.string.notification_permission_missing))
             }
+            if (serviceStartFailed) {
+                Text(stringResource(R.string.service_start_failed))
+            }
             Text(
                 stringResource(R.string.generated_records_note),
                 style = MaterialTheme.typography.bodySmall,
@@ -359,6 +367,7 @@ private fun StepAccessScreen(onLanguageSelected: (String) -> Unit) {
                         )
                         snapshot = snapshot.copy(isRunning = false)
                     } else {
+                        serviceStartFailed = false
                         val serviceIntent = Intent(context, StepTrackingService::class.java).apply {
                             action = StepTrackingService.ACTION_START
                             putExtra(StepTrackingService.EXTRA_RATE, selectedRate)
