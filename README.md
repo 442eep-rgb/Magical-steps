@@ -1,30 +1,56 @@
 # Magical Steps
 
-**Step Access** is an offline-first Android accessibility project that explores user-controlled step generation for accessibility testing and personal experimentation.
+**Step Access** is an offline-first Android accessibility experiment for generating a configurable step count and writing clearly identified records to Health Connect.
 
-The application is designed to generate a configurable step count locally and, when explicitly permitted, write step records to Health Connect. It does not inject values into Android's hardware step sensors and does not require root access.
+The application does not inject events into Android's hardware step sensor. It writes application-generated step records to Health Connect only after the user grants permission.
 
-## Project status
+## Current status
 
-Early development. Device compatibility and behavior in third-party applications have not yet been verified.
+Early development. The core generator and Android interface are in place. Health Connect integration and background recording are being implemented. No third-party pedometer compatibility has been verified.
 
-## Principles
+## Features
 
-- Kotlin and Jetpack Compose.
-- Offline-first; no account and no network permission.
-- Health Connect is the supported data destination.
-- Explicit permissions and transparent record metadata.
-- No root requirement.
-- GPL-3.0-or-later.
+- Kotlin, Jetpack Compose and Material 3.
+- Pure Kotlin step generator with injectable monotonic clock.
+- Presets: 60, 90 and 110 steps per minute; custom range 10–200.
+- Start, stop, reset and active-duration tracking.
+- Health Connect step-record writer using client record IDs.
+- Foreground health service with a persistent Stop action.
+- English, French and Arabic interface with RTL support.
+- Offline-first. No account and no INTERNET permission.
 
-## Important limitations
+## Important behavior and limitations
 
-Generated records are application-created Health Connect records, not physical sensor events. Applications that rely on hardware sensors, integrity checks, or their own activity detection may ignore them. Using generated records to claim rewards, insurance benefits, or competition results may violate those services' rules.
+- Generated values are not hardware sensor events and do not alter Android's system step counter.
+- Records written to Health Connect are marked as manual entries and use app-generated client record IDs.
+- `ACTIVITY_RECOGNITION` is requested only as an Android foreground-service prerequisite. The app does not use it to read sensor steps.
+- Apps that read hardware sensors directly, apply integrity checks, or maintain their own activity detection may ignore Health Connect records.
+- Using generated records for rewards, insurance benefits, competitions, or other claims may violate the relevant service rules.
+- Compatibility with third-party pedometers is untested. Do not treat this app as a way to bypass an app's rules.
+
+## Build
+
+Requirements: JDK 17, Android SDK 37, and Gradle 9.6.0.
+
+```sh
+gradle test assembleDebug
+```
+
+The debug APK is produced at `app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions uploads it as the `magical-steps-debug-apk` artifact.
 
 ## Languages
 
-The app interface is planned for English, French, and Arabic, including right-to-left layout.
+- [English](README.md)
+- [Français](docs/README-fr.md)
+- [العربية](docs/README-ar.md)
+
+## Documentation
+
+- [How it works](docs/how-it-works.md)
+- [Permissions](docs/permissions.md)
+- [Compatibility matrix](docs/compatibility.md)
+- [Contributing](CONTRIBUTING.md)
 
 ## License
 
-This project is licensed under the GNU General Public License v3.0 or later. See [LICENSE](LICENSE).
+GPL-3.0-or-later. See [LICENSE](LICENSE).
