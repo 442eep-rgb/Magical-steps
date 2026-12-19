@@ -41,12 +41,22 @@ class StepTrackingService : Service() {
     private var pendingBatch: StepBatch? = null
     private var lastWriteError: String? = null
     private var stopRequested = false
+    private var foregroundStarted = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
-            ACTION_START -> startSession(intent.getIntExtra(EXTRA_RATE, StepGenerator.DEFAULT_RATE))
+            ACTION_START -> {
+                try {
+                    startSession(intent.getIntExtra(EXTRA_RATE, StepGenerator.DEFAULT_RATE))
+                } catch (_: Exception) {
+                    generator = null
+                    if (foregroundStarted) stopForeground(STOP_FOREGROUND_REMOVE)
+                    sendState(false, startFailed = true)
+                    stopSelf()
+                }
+            }
             ACTION_STOP -> stopSession()
             ACTION_QUERY -> {
                 sendState(generator != null)
@@ -152,8 +162,10 @@ class StepTrackingService : Service() {
                 notification,
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH
             )
+            foregroundStarted = true
         } else {
             startForeground(NOTIFICATION_ID, notification)
+            foregroundStarted = true
         }
     }
 
@@ -204,7 +216,7 @@ class StepTrackingService : Service() {
         }
     }
 
-    private fun sendState(serviceActive: Boolean) {
+    private fun sendState(serviceActive: Boolean, startFailed: Boolean = false) {
         val state = generator?.snapshot() ?: StepSnapshot(
             steps = 0L,
             activeDurationMillis = 0L,
@@ -218,6 +230,7 @@ class StepTrackingService : Service() {
                 .putExtra(EXTRA_RATE, state.ratePerMinute)
                 .putExtra(EXTRA_RUNNING, state.isRunning)
                 .putExtra(EXTRA_SERVICE_ACTIVE, serviceActive)
+                .putExtra(EXTRA_START_FAILED, startFailed)
         )
     }
 
@@ -226,6 +239,7 @@ class StepTrackingService : Service() {
         generator = null
         tickJob?.cancel()
         stopForeground(STOP_FOREGROUND_REMOVE)
+        foregroundStarted = false
         stopSelf()
     }
 
@@ -245,6 +259,7 @@ class StepTrackingService : Service() {
         const val EXTRA_DURATION = "duration"
         const val EXTRA_RUNNING = "running"
         const val EXTRA_SERVICE_ACTIVE = "service_active"
+        const val EXTRA_START_FAILED = "start_failed"
         private const val CHANNEL_ID = "step_tracking"
         private const val NOTIFICATION_ID = 41
         private const val STOP_REQUEST_CODE = 42
