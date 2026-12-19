@@ -29,4 +29,6 @@
     <string name="notification_title">Step Access is tracking</string>
     <string name="notification_steps">%1$d generated steps</string>
     <string name="notification_channel">Step tracking</string>
+    <string name="status_saving">Saving steps</string>
+    <string name="notification_save_retry">Unable to save %1$d steps. Retrying…</string>
 </resources>
