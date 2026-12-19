@@ -30,7 +30,7 @@ Early development. The core generator, Android interface, Health Connect writer,
 
 ## Build
 
-Requirements: JDK 17, Android SDK 37, and Gradle 9.6.0.
+Requirements: JDK 17, Android SDK 36, and Gradle 9.6.0.
 
 ```sh
 gradle test assembleDebug
